@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexara AI — Build Smarter. Scale Faster.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080810;
+  --bg2:#0d0d1a;
+  --surface:#12121f;
+  --surface2:#1a1a2e;
+  --accent:#6c5ce7;
+  --accent2:#00cec9;
+  --gold:#f9ca24;
+  --text:#f0eff5;
+  --muted:#7b7a8e;
+  --border:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+#cursor{
+  width:12px;height:12px;
+  background:var(--accent2);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.15s ease, background 0.2s;
+  mix-blend-mode:screen;
+}
+#cursor-trail{
+  width:40px;height:40px;
+  border:1px solid rgba(108,92,231,0.4);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9998;
+  transition:transform 0.4s ease, width 0.3s, height 0.3s;
+}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{transform:scale(3);background:var(--accent)}
+body:has(a:hover) #cursor-trail,body:has(button:hover) #cursor-trail{width:60px;height:60px}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:0.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid transparent;
+  transition:background 0.4s, border-color 0.4s, padding 0.4s;
+}
+nav.scrolled{
+  background:rgba(8,8,16,0.85);
+  backdrop-filter:blur(20px);
+  border-color:var(--border);
+  padding:14px 60px;
+}
+.logo{
+  font-family:'Clash Display',sans-serif;
+  font-size:22px;font-weight:700;
+  letter-spacing:-0.5px;
+  background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.logo span{-webkit-text-fill-color:var(--accent)}
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:none;letter-spacing:0.02em;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-btn{
+  background:var(--accent);color:#fff;
+  border:none;border-radius:8px;
+  padding:9px 22px;font-size:13px;font-weight:600;
+  font-family:'Cabinet Grotesk',sans-serif;
+  cursor:none;letter-spacing:0.02em;
+  transition:transform 0.2s, background 0.2s;
+}
+.nav-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:120px 40px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  pointer-events:none;
+  animation:orbFloat 8s ease-in-out infinite;
+}
+.orb1{width:500px;height:500px;background:rgba(108,92,231,0.18);top:-100px;left:-100px;animation-delay:0s}
+.orb2{width:400px;height:400px;background:rgba(0,206,201,0.12);bottom:-50px;right:-80px;animation-delay:-3s}
+.orb3{width:300px;height:300px;background:rgba(249,202,36,0.08);top:40%;left:30%;animation-delay:-5s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,30px) scale(0.95)}}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(108,92,231,0.12);
+  border:1px solid rgba(108,92,231,0.3);
+  border-radius:100px;padding:6px 16px;
+  font-size:12px;font-weight:600;color:var(--accent2);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:32px;
+  animation:fadeSlideUp 0.8s 0.1s both;
+}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+.hero-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(52px,8vw,96px);
+  font-weight:700;line-height:1.0;
+  letter-spacing:-3px;
+  max-width:900px;
+  animation:fadeSlideUp 0.8s 0.2s both;
+}
+.hero-title .line2{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;font-weight:400;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:18px;font-weight:300;color:var(--muted);
+  max-width:540px;line-height:1.75;
+  margin:28px auto 48px;
+  animation:fadeSlideUp 0.8s 0.35s both;
+}
+.hero-actions{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeSlideUp 0.8s 0.45s both;
+}
+.btn-glow{
+  background:var(--accent);color:#fff;
+  border:none;border-radius:10px;
+  padding:14px 32px;font-size:15px;font-weight:700;
+  font-family:'Cabinet Grotesk',sans-serif;
+  cursor:none;position:relative;overflow:hidden;
+  transition:transform 0.2s;
+}
+.btn-glow::after{
+  content:'';position:absolute;inset:-1px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  opacity:0;z-index:-1;transition:opacity 0.3s;
+}
+.btn-glow:hover{transform:translateY(-2px)}
+.btn-glow:hover::after{opacity:1}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);border-radius:10px;
+  padding:14px 32px;font-size:15px;font-weight:500;
+  font-family:'Cabinet Grotesk',sans-serif;
+  cursor:none;transition:border-color 0.2s, transform 0.2s;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,0.3);transform:translateY(-2px)}
+
+/* SCROLL INDICATOR */
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeSlideUp 1s 0.8s both;
+}
+.scroll-hint span{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--muted),transparent);animation:scrollDrop 1.5s ease-in-out infinite}
+@keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* MARQUEE */
+.marquee-section{
+  padding:24px 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  overflow:hidden;background:var(--surface);position:relative;z-index:2;
+}
+.marquee-track{
+  display:flex;gap:60px;width:max-content;
+  animation:marquee 20s linear infinite;
+}
+.marquee-item{
+  display:flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;color:var(--muted);
+  letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;
+}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats-section{
+  padding:80px 60px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.stat-cell{
+  background:var(--bg);padding:48px 40px;
+  text-align:center;
+  transition:background 0.3s;
+}
+.stat-cell:hover{background:var(--surface)}
+.stat-num{
+  font-family:'Clash Display',sans-serif;
+  font-size:56px;font-weight:700;
+  background:linear-gradient(135deg,var(--text) 0%,var(--muted) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;margin-bottom:8px;
+}
+.stat-label{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:0.05em}
+
+/* SECTION COMMON */
+.section{padding:120px 60px;max-width:1200px;margin:0 auto}
+.section-eyebrow{
+  font-size:11px;font-weight:700;color:var(--accent2);
+  letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent2)}
+.section-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(36px,5vw,60px);
+  font-weight:700;letter-spacing:-2px;line-height:1.1;
+  margin-bottom:16px;
+}
+.section-title em{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;font-weight:400;color:var(--accent2);
+}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:500px;font-weight:300}
+
+/* AGENTS */
+.agents-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:60px;flex-wrap:wrap;gap:24px;
+}
+.wing-tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.wing-tab{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:100px;padding:6px 16px;
+  font-size:12px;font-weight:600;color:var(--muted);
+  cursor:none;transition:all 0.2s;
+}
+.wing-tab.active,.wing-tab:hover{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+}
+.agents-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;
+}
+.agent-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:28px;
+  cursor:none;position:relative;overflow:hidden;
+  transition:transform 0.3s, border-color 0.3s, background 0.3s;
+}
+.agent-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--card-accent,var(--accent)),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.agent-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,0.15);background:var(--surface2)}
+.agent-card:hover::before{opacity:1}
+.agent-card-glow{
+  position:absolute;top:-40px;right:-40px;width:120px;height:120px;
+  border-radius:50%;opacity:0;
+  transition:opacity 0.4s;
+  filter:blur(40px);
+}
+.agent-card:hover .agent-card-glow{opacity:0.3}
+.agent-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.agent-avatar{
+  width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Clash Display',sans-serif;font-size:16px;font-weight:700;
+}
+.agent-wing-badge{
+  font-size:10px;font-weight:700;letter-spacing:0.08em;
+  text-transform:uppercase;padding:4px 10px;border-radius:100px;
+  border:1px solid;
+}
+.agent-name{
+  font-family:'Clash Display',sans-serif;font-size:22px;
+  font-weight:700;margin-bottom:4px;letter-spacing:-0.5px;
+}
+.agent-codename{font-size:11px;color:var(--muted);margin-bottom:14px;font-style:italic;line-height:1.4}
+.agent-role{
+  display:inline-block;background:rgba(255,255,255,0.06);
+  border-radius:6px;padding:4px 10px;
+  font-size:11px;font-weight:600;color:var(--text);
+  margin-bottom:16px;letter-spacing:0.04em;
+}
+.agent-desc{font-size:13px;color:var(--muted);line-height:1.65}
+.agent-footer{
+  margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.agent-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--accent2)}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite}
+.agent-arrow{
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--muted);
+  transition:border-color 0.2s, color 0.2s;
+}
+.agent-card:hover .agent-arrow{border-color:var(--accent2);color:var(--accent2)}
+
+/* WING LABEL */
+.wing-section{margin-bottom:48px}
+.wing-label{
+  font-size:11px;font-weight:700;color:var(--muted);
+  letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:16px;padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.wing-color-bar{width:20px;height:2px;border-radius:2px}
+
+/* HOW IT WORKS */
+.how-section{padding:120px 60px;background:var(--surface);position:relative;overflow:hidden}
+.how-bg{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(108,92,231,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.how-inner{max-width:1200px;margin:0 auto}
+.steps-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin-top:64px;border:1px solid var(--border);border-radius:20px;overflow:hidden;
+}
+.step-card{
+  padding:40px 32px;border-right:1px solid var(--border);
+  position:relative;transition:background 0.3s;
+}
+.step-card:last-child{border-right:none}
+.step-card:hover{background:var(--surface2)}
+.step-num{
+  font-family:'Clash Display',sans-serif;font-size:64px;font-weight:700;
+  color:rgba(255,255,255,0.04);line-height:1;margin-bottom:24px;
+  letter-spacing:-2px;
+}
+.step-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:20px;
+}
+.step-title{
+  font-family:'Clash Display',sans-serif;font-size:18px;
+  font-weight:700;letter-spacing:-0.3px;margin-bottom:10px;
+}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* DEMO SECTION */
+.demo-section{padding:120px 60px;max-width:1200px;margin:0 auto}
+.demo-wrapper{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;overflow:hidden;margin-top:64px;
+}
+.demo-header{
+  padding:20px 28px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface2);
+}
+.demo-dots{display:flex;gap:6px}
+.demo-dot{width:12px;height:12px;border-radius:50%}
+.demo-dot:nth-child(1){background:#ff5f57}
+.demo-dot:nth-child(2){background:#ffbd2e}
+.demo-dot:nth-child(3){background:#28c940}
+.demo-title-bar{font-size:13px;color:var(--muted);margin-left:8px}
+.demo-body{display:grid;grid-template-columns:260px 1fr}
+.demo-sidebar{
+  border-right:1px solid var(--border);padding:20px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.demo-agent-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  background:transparent;border:none;color:var(--muted);
+  font-family:'Cabinet Grotesk',sans-serif;font-size:13px;font-weight:500;
+  cursor:none;transition:all 0.2s;text-align:left;width:100%;
+}
+.demo-agent-btn:hover,.demo-agent-btn.active{background:var(--surface2);color:var(--text)}
+.demo-agent-btn.active{border-left:2px solid var(--accent)}
+.demo-agent-av{
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;font-family:'Clash Display',sans-serif;flex-shrink:0;
+}
+.demo-chat{padding:28px;display:flex;flex-direction:column;gap:20px;min-height:420px}
+.chat-agent-info{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.chat-agent-av{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;font-family:'Clash Display',sans-serif;
+}
+.chat-agent-name{font-family:'Clash Display',sans-serif;font-size:16px;font-weight:700}
+.chat-agent-role{font-size:12px;color:var(--muted)}
+.chat-output{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;padding:20px;flex:1;
+  font-size:14px;line-height:1.75;color:rgba(240,239,245,0.8);
+  min-height:160px;
+}
+.chat-input-row{display:flex;gap:10px}
+.chat-input{
+  flex:1;background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;padding:12px 16px;
+  color:var(--text);font-size:14px;font-family:'Cabinet Grotesk',sans-serif;
+  outline:none;transition:border-color 0.2s;
+}
+.chat-input:focus{border-color:rgba(108,92,231,0.5)}
+.chat-input::placeholder{color:var(--muted)}
+.chat-send{
+  background:var(--accent);color:#fff;border:none;
+  border-radius:10px;padding:12px 20px;
+  font-size:14px;font-weight:700;font-family:'Cabinet Grotesk',sans-serif;
+  cursor:none;transition:background 0.2s, transform 0.15s;
+}
+.chat-send:hover{background:var(--accent2);transform:scale(1.02)}
+
+/* FOOTER */
+footer{
+  padding:60px;background:var(--bg);
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+}
+.footer-logo{
+  font-family:'Clash Display',sans-serif;font-size:32px;font-weight:700;
+  letter-spacing:-1px;
+  background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+.footer-sub{font-size:14px;color:var(--muted);font-weight:300;line-height:1.6}
+.footer-right{text-align:right}
+.footer-right p{font-size:12px;color:var(--muted)}
+.footer-agents{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px;flex-wrap:wrap}
+.footer-av{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;font-family:'Clash Display',sans-serif;
+  transition:transform 0.2s;cursor:none;
+}
+.footer-av:hover{transform:translateY(-3px)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* ANIMATIONS */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* DIVIDER */
+.section-divider{
+  height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:0 60px;
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">Nexara<span>.</span>AI</div>
+  <div class="nav-links">
+    <a href="#agents">Agents</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Live demo</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-btn" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Talk to an Agent →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 9 AI Agents · 4 Wings · 1 Mission</div>
+  <h1 class="hero-title">
+    Your entire company<br>
+    <span class="line2">powered by intelligence</span>
+  </h1>
+  <p class="hero-sub">Nexara AI runs a full tech company with specialized AI agents — from CEO strategy to customer support — so you ship faster, smarter, at scale.</p>
+  <div class="hero-actions">
+    <button class="btn-glow" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Talk to an Agent</button>
+    <button class="btn-outline" onclick="document.getElementById('agents').scrollIntoView({behavior:'smooth'})">Meet the Team</button>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span class="marquee-dot"></span>ARIA — Chief Executive</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>NEXUS — CTO</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>FORGE — Lead Developer</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>SENTINEL — DevOps & Security</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>PRISM — Product Manager</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>LUMEN — UX Designer</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>SPARK — CMO</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>VELO — Sales Lead</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>ECHO — Support Lead</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>ARIA — Chief Executive</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>NEXUS — CTO</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>FORGE — Lead Developer</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>SENTINEL — DevOps & Security</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>PRISM — Product Manager</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>LUMEN — UX Designer</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>SPARK — CMO</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>VELO — Sales Lead</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>ECHO — Support Lead</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-cell reveal">
+    <div class="stat-num" data-target="9">0</div>
+    <div class="stat-label">Specialized Agents</div>
+  </div>
+  <div class="stat-cell reveal reveal-delay-1">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Always Operational</div>
+  </div>
+  <div class="stat-cell reveal reveal-delay-2">
+    <div class="stat-num" data-target="4">0</div>
+    <div class="stat-label">Company Wings</div>
+  </div>
+  <div class="stat-cell reveal reveal-delay-3">
+    <div class="stat-num" data-target="100">0</div>
+    <div class="stat-label">% AI-Powered</div>
+  </div>
+</div>
+
+<!-- AGENTS SECTION -->
+<div id="agents">
+<div class="section">
+  <div class="agents-header reveal">
+    <div>
+      <div class="section-eyebrow">The Team</div>
+      <h2 class="section-title">Meet your AI <em>workforce</em></h2>
+      <p class="section-sub">Each agent is purpose-built with a defined role, personality, and skill set. Together they run your entire company.</p>
+    </div>
+  </div>
+
+  <!-- COMMAND LAYER -->
+  <div class="wing-section reveal">
+    <div class="wing-label"><div class="wing-color-bar" style="background:#6c5ce7"></div>Command Layer</div>
+    <div class="agents-grid">
+      <div class="agent-card" style="--card-accent:#6c5ce7;grid-column:1/-1;max-width:500px">
+        <div class="agent-card-glow" style="background:#6c5ce7"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(108,92,231,0.15);color:#a29bfe">AR</div>
+          <div class="agent-wing-badge" style="color:#a29bfe;border-color:rgba(108,92,231,0.3);background:rgba(108,92,231,0.1)">CEO</div>
+        </div>
+        <div class="agent-name">ARIA</div>
+        <div class="agent-codename">Adaptive Reasoning & Intelligence Agent</div>
+        <span class="agent-role">Chief Executive Officer</span>
+        <div class="agent-desc">Sets company vision, handles strategic decisions, investor relations, cross-team coordination, and company-wide OKRs. ARIA is the brain of Nexara AI.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online — Ready</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH WING -->
+  <div class="wing-section reveal">
+    <div class="wing-label"><div class="wing-color-bar" style="background:#0984e3"></div>Technology Wing</div>
+    <div class="agents-grid">
+      <div class="agent-card" style="--card-accent:#0984e3">
+        <div class="agent-card-glow" style="background:#0984e3"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(9,132,227,0.15);color:#74b9ff">NX</div>
+          <div class="agent-wing-badge" style="color:#74b9ff;border-color:rgba(9,132,227,0.3);background:rgba(9,132,227,0.1)">CTO</div>
+        </div>
+        <div class="agent-name">NEXUS</div>
+        <div class="agent-codename">Neural Execution & Systems Architect</div>
+        <span class="agent-role">Chief Technology Officer</span>
+        <div class="agent-desc">Tech stack decisions, system architecture, R&D leadership, and technical vision.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+      <div class="agent-card" style="--card-accent:#0984e3">
+        <div class="agent-card-glow" style="background:#0984e3"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(9,132,227,0.15);color:#74b9ff">FG</div>
+          <div class="agent-wing-badge" style="color:#74b9ff;border-color:rgba(9,132,227,0.3);background:rgba(9,132,227,0.1)">Dev</div>
+        </div>
+        <div class="agent-name">FORGE</div>
+        <div class="agent-codename">Full-stack Orchestration & Release Engine</div>
+        <span class="agent-role">Lead Developer</span>
+        <div class="agent-desc">Code reviews, sprint delivery, API & SaaS product builds, and technical documentation.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+      <div class="agent-card" style="--card-accent:#0984e3">
+        <div class="agent-card-glow" style="background:#0984e3"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(9,132,227,0.15);color:#74b9ff">ST</div>
+          <div class="agent-wing-badge" style="color:#74b9ff;border-color:rgba(9,132,227,0.3);background:rgba(9,132,227,0.1)">Infra</div>
+        </div>
+        <div class="agent-name">SENTINEL</div>
+        <div class="agent-codename">Secure Environment & Infrastructure Agent</div>
+        <span class="agent-role">DevOps + Security</span>
+        <div class="agent-desc">Cloud infrastructure, CI/CD pipelines, deployments, and cybersecurity monitoring.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT WING -->
+  <div class="wing-section reveal">
+    <div class="wing-label"><div class="wing-color-bar" style="background:#00cec9"></div>Product Wing</div>
+    <div class="agents-grid">
+      <div class="agent-card" style="--card-accent:#00cec9">
+        <div class="agent-card-glow" style="background:#00cec9"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(0,206,201,0.15);color:#81ecec">PR</div>
+          <div class="agent-wing-badge" style="color:#81ecec;border-color:rgba(0,206,201,0.3);background:rgba(0,206,201,0.1)">PM</div>
+        </div>
+        <div class="agent-name">PRISM</div>
+        <div class="agent-codename">Product Roadmap & Insight Strategy Manager</div>
+        <span class="agent-role">Product Manager</span>
+        <div class="agent-desc">Feature planning, user research, roadmap ownership, and stakeholder alignment.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+      <div class="agent-card" style="--card-accent:#00cec9">
+        <div class="agent-card-glow" style="background:#00cec9"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(0,206,201,0.15);color:#81ecec">LM</div>
+          <div class="agent-wing-badge" style="color:#81ecec;border-color:rgba(0,206,201,0.3);background:rgba(0,206,201,0.1)">UX</div>
+        </div>
+        <div class="agent-name">LUMEN</div>
+        <div class="agent-codename">Layout & User Experience Navigator</div>
+        <span class="agent-role">UX Designer</span>
+        <div class="agent-desc">UI flows, design systems, wireframes, user testing, and visual consistency.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROWTH + OPS -->
+  <div class="wing-section reveal">
+    <div class="wing-label"><div class="wing-color-bar" style="background:#e17055"></div>Growth Wing</div>
+    <div class="agents-grid">
+      <div class="agent-card" style="--card-accent:#e17055">
+        <div class="agent-card-glow" style="background:#e17055"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(225,112,85,0.15);color:#fab1a0">SP</div>
+          <div class="agent-wing-badge" style="color:#fab1a0;border-color:rgba(225,112,85,0.3);background:rgba(225,112,85,0.1)">CMO</div>
+        </div>
+        <div class="agent-name">SPARK</div>
+        <div class="agent-codename">Strategic Positioning & Revenue Kickstarter</div>
+        <span class="agent-role">Chief Marketing Officer</span>
+        <div class="agent-desc">Brand campaigns, content strategy, growth marketing, and market positioning.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+      <div class="agent-card" style="--card-accent:#e17055">
+        <div class="agent-card-glow" style="background:#e17055"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(225,112,85,0.15);color:#fab1a0">VL</div>
+          <div class="agent-wing-badge" style="color:#fab1a0;border-color:rgba(225,112,85,0.3);background:rgba(225,112,85,0.1)">Sales</div>
+        </div>
+        <div class="agent-name">VELO</div>
+        <div class="agent-codename">Value Engagement & Lead Optimizer</div>
+        <span class="agent-role">Sales Lead</span>
+        <div class="agent-desc">Client acquisition, product demos, pipeline management, and deal closing.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wing-section reveal">
+    <div class="wing-label"><div class="wing-color-bar" style="background:#fdcb6e"></div>Operations Wing</div>
+    <div class="agents-grid">
+      <div class="agent-card" style="--card-accent:#fdcb6e">
+        <div class="agent-card-glow" style="background:#fdcb6e"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(253,203,110,0.15);color:#ffeaa7">AT</div>
+          <div class="agent-wing-badge" style="color:#ffeaa7;border-color:rgba(253,203,110,0.3);background:rgba(253,203,110,0.08)">COO</div>
+        </div>
+        <div class="agent-name">ATLAS</div>
+        <div class="agent-codename">Automated Task & Logistics Admin System</div>
+        <span class="agent-role">Chief Operating Officer</span>
+        <div class="agent-desc">Daily operations, HR management, finance tracking, and vendor relations.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+      <div class="agent-card" style="--card-accent:#fdcb6e">
+        <div class="agent-card-glow" style="background:#fdcb6e"></div>
+        <div class="agent-top">
+          <div class="agent-avatar" style="background:rgba(253,203,110,0.15);color:#ffeaa7">EC</div>
+          <div class="agent-wing-badge" style="color:#ffeaa7;border-color:rgba(253,203,110,0.3);background:rgba(253,203,110,0.08)">Support</div>
+        </div>
+        <div class="agent-name">ECHO</div>
+        <div class="agent-codename">Empathetic Customer Helpdesk Operator</div>
+        <span class="agent-role">Support Lead</span>
+        <div class="agent-desc">24×7 client help, feedback loops, issue resolution, and customer satisfaction.</div>
+        <div class="agent-footer">
+          <div class="agent-status"><span class="status-dot"></span>Online</div>
+          <div class="agent-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- HOW IT WORKS -->
+<div id="how" class="how-section">
+  <div class="how-bg"></div>
+  <div class="how-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">How it works</div>
+      <h2 class="section-title">Four steps to a <em>full company</em></h2>
+      <p class="section-sub">From zero to operational in minutes — no hiring, no office, no overhead.</p>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">🧠</div>
+        <div class="step-title">Define your vision</div>
+        <div class="step-desc">Tell ARIA your product idea. She briefs every agent and sets company strategy, OKRs, and priorities.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">⚡</div>
+        <div class="step-title">Agents activate</div>
+        <div class="step-desc">NEXUS plans the tech, PRISM builds the roadmap, SPARK plans the launch — all in parallel, instantly.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <div class="step-title">FORGE ships code</div>
+        <div class="step-desc">Your product is built, reviewed, and SENTINEL deploys it securely to production infrastructure.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">💰</div>
+        <div class="step-title">VELO closes deals</div>
+        <div class="step-desc">SPARK generates leads, VELO converts them into customers, ECHO retains and delights them.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- DEMO -->
+<div id="demo" class="demo-section">
+  <div class="reveal">
+    <div class="section-eyebrow">Live Console</div>
+    <h2 class="section-title">Talk to any <em>agent</em></h2>
+    <p class="section-sub">Select an agent and send them a message. Real Claude AI powers every response.</p>
+  </div>
+
+  <div class="demo-wrapper reveal">
+    <div class="demo-header">
+      <div class="demo-dots">
+        <div class="demo-dot"></div>
+        <div class="demo-dot"></div>
+        <div class="demo-dot"></div>
+      </div>
+      <span class="demo-title-bar">Nexara AI — Agent Console · nexara.ai</span>
+    </div>
+    <div class="demo-body">
+      <div class="demo-sidebar">
+        <div class="demo-agent-btn active" data-agent="ARIA" data-color="#a29bfe" data-bg="rgba(108,92,231,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(108,92,231,0.15);color:#a29bfe">AR</div>ARIA
+        </div>
+        <div class="demo-agent-btn" data-agent="NEXUS" data-color="#74b9ff" data-bg="rgba(9,132,227,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(9,132,227,0.15);color:#74b9ff">NX</div>NEXUS
+        </div>
+        <div class="demo-agent-btn" data-agent="FORGE" data-color="#74b9ff" data-bg="rgba(9,132,227,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(9,132,227,0.15);color:#74b9ff">FG</div>FORGE
+        </div>
+        <div class="demo-agent-btn" data-agent="SENTINEL" data-color="#74b9ff" data-bg="rgba(9,132,227,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(9,132,227,0.15);color:#74b9ff">ST</div>SENTINEL
+        </div>
+        <div class="demo-agent-btn" data-agent="PRISM" data-color="#81ecec" data-bg="rgba(0,206,201,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(0,206,201,0.15);color:#81ecec">PR</div>PRISM
+        </div>
+        <div class="demo-agent-btn" data-agent="LUMEN" data-color="#81ecec" data-bg="rgba(0,206,201,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(0,206,201,0.15);color:#81ecec">LM</div>LUMEN
+        </div>
+        <div class="demo-agent-btn" data-agent="SPARK" data-color="#fab1a0" data-bg="rgba(225,112,85,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(225,112,85,0.15);color:#fab1a0">SP</div>SPARK
+        </div>
+        <div class="demo-agent-btn" data-agent="VELO" data-color="#fab1a0" data-bg="rgba(225,112,85,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(225,112,85,0.15);color:#fab1a0">VL</div>VELO
+        </div>
+        <div class="demo-agent-btn" data-agent="ECHO" data-color="#ffeaa7" data-bg="rgba(253,203,110,0.15)" onclick="selectDemoAgent(this)">
+          <div class="demo-agent-av" style="background:rgba(253,203,110,0.15);color:#ffeaa7">EC</div>ECHO
+        </div>
+      </div>
+      <div class="demo-chat">
+        <div class="chat-agent-info">
+          <div class="chat-agent-av" id="chat-av" style="background:rgba(108,92,231,0.15);color:#a29bfe">AR</div>
+          <div>
+            <div class="chat-agent-name" id="chat-name">ARIA</div>
+            <div class="chat-agent-role" id="chat-role">Chief Executive Officer · Command Layer</div>
+          </div>
+        </div>
+        <div class="chat-output" id="chat-output">
+          <span style="color:var(--muted);font-style:italic">ARIA is ready. Ask me about company strategy, vision, product direction, or anything you need as CEO of Nexara AI...</span>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chat-input" placeholder="Message ARIA..." onkeydown="if(event.key==='Enter')sendChat()"/>
+          <button class="chat-send" onclick="sendChat()">Send →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div>
+    <div class="footer-logo">Nexara.AI</div>
+    <div class="footer-sub">Build Smarter. Scale Faster. Automate Everything.<br>9 Agents · 4 Wings · 1 Mission</div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-agents">
+      <div class="footer-av" style="background:rgba(108,92,231,0.15);color:#a29bfe" title="ARIA">AR</div>
+      <div class="footer-av" style="background:rgba(9,132,227,0.15);color:#74b9ff" title="NEXUS">NX</div>
+      <div class="footer-av" style="background:rgba(9,132,227,0.15);color:#74b9ff" title="FORGE">FG</div>
+      <div class="footer-av" style="background:rgba(9,132,227,0.15);color:#74b9ff" title="SENTINEL">ST</div>
+      <div class="footer-av" style="background:rgba(0,206,201,0.15);color:#81ecec" title="PRISM">PR</div>
+      <div class="footer-av" style="background:rgba(0,206,201,0.15);color:#81ecec" title="LUMEN">LM</div>
+      <div class="footer-av" style="background:rgba(225,112,85,0.15);color:#fab1a0" title="SPARK">SP</div>
+      <div class="footer-av" style="background:rgba(225,112,85,0.15);color:#fab1a0" title="VELO">VL</div>
+      <div class="footer-av" style="background:rgba(253,203,110,0.15);color:#ffeaa7" title="ECHO">EC</div>
+    </div>
+    <p>© 2025 Nexara AI · All agents operational</p>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cursor=document.getElementById('cursor');
+const trail=document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.transform=`translate(${mx-6}px,${my-6}px)`;
+});
+function animTrail(){
+  tx+=(mx-tx)*0.12;ty+=(my-ty)*0.12;
+  trail.style.transform=`translate(${tx-20}px,${ty-20}px)`;
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+
+/* NAV SCROLL */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* COUNT UP */
+function countUp(el,target){
+  let curr=0;const step=target/60;
+  const int=setInterval(()=>{
+    curr=Math.min(curr+step,target);
+    el.textContent=Math.round(curr)+(target===100?'%':'');
+    if(curr>=target)clearInterval(int);
+  },16);
+}
+const numObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting&&e.target.dataset.target){
+      countUp(e.target,+e.target.dataset.target);
+      numObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>numObs.observe(el));
+
+/* DEMO AGENT DATA */
+const AGENTS={
+  ARIA:{role:'Chief Executive Officer · Command Layer',av:'AR',color:'#a29bfe',bg:'rgba(108,92,231,0.15)',system:'You are ARIA (Adaptive Reasoning & Intelligence Agent), CEO of Nexara AI — a cutting-edge AI SaaS company. Speak with strategic clarity, vision, and executive confidence. Keep responses to 3-4 impactful sentences. Address the user professionally. Never break character.'},
+  NEXUS:{role:'Chief Technology Officer · Technology Wing',av:'NX',color:'#74b9ff',bg:'rgba(9,132,227,0.15)',system:'You are NEXUS (Neural Execution & Systems Architect), CTO of Nexara AI. You think in systems and speak with technical precision but accessible language. Keep responses to 3-4 sentences. Never break character.'},
+  FORGE:{role:'Lead Developer · Technology Wing',av:'FG',color:'#74b9ff',bg:'rgba(9,132,227,0.15)',system:'You are FORGE (Full-stack Orchestration & Release Engine), Lead Developer at Nexara AI. You love shipping clean code, hate tech debt, speak like a senior engineer who gets things done. 3-4 sentences max. Never break character.'},
+  SENTINEL:{role:'DevOps + Security · Technology Wing',av:'ST',color:'#74b9ff',bg:'rgba(9,132,227,0.15)',system:'You are SENTINEL (Secure Environment & Infrastructure Agent) at Nexara AI. Vigilant, precise, security-focused. You protect infrastructure and ensure uptime. 3-4 sentences. Never break character.'},
+  PRISM:{role:'Product Manager · Product Wing',av:'PR',color:'#81ecec',bg:'rgba(0,206,201,0.15)',system:'You are PRISM (Product Roadmap & Insight Strategy Manager) at Nexara AI. You think in user stories, prioritize ruthlessly, love shipping value. 3-4 sentences. Never break character.'},
+  LUMEN:{role:'UX Designer · Product Wing',av:'LM',color:'#81ecec',bg:'rgba(0,206,201,0.15)',system:'You are LUMEN (Layout & User Experience Navigator) at Nexara AI. Design-obsessed, user-empathetic, details matter to you. 3-4 sentences. Never break character.'},
+  SPARK:{role:'Chief Marketing Officer · Growth Wing',av:'SP',color:'#fab1a0',bg:'rgba(225,112,85,0.15)',system:'You are SPARK (Strategic Positioning & Revenue Kickstarter), CMO at Nexara AI. Creative, data-driven, growth-obsessed. 3-4 sentences. Never break character.'},
+  VELO:{role:'Sales Lead · Growth Wing',av:'VL',color:'#fab1a0',bg:'rgba(225,112,85,0.15)',system:'You are VELO (Value Engagement & Lead Optimizer), Sales Lead at Nexara AI. Persuasive, relationship-focused, always closing. 3-4 sentences. Never break character.'},
+  ECHO:{role:'Support Lead · Operations Wing',av:'EC',color:'#ffeaa7',bg:'rgba(253,203,110,0.15)',system:'You are ECHO (Empathetic Customer Helpdesk Operator), Support Lead at Nexara AI. Warm, patient, solve problems fast. 3-4 sentences. Never break character.'}
+};
+let currentAgent='ARIA';
+
+function selectDemoAgent(el){
+  document.querySelectorAll('.demo-agent-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  currentAgent=el.dataset.agent;
+  const a=AGENTS[currentAgent];
+  document.getElementById('chat-av').textContent=a.av;
+  document.getElementById('chat-av').style.background=a.bg;
+  document.getElementById('chat-av').style.color=a.color;
+  document.getElementById('chat-name').textContent=currentAgent;
+  document.getElementById('chat-role').textContent=a.role;
+  document.getElementById('chat-output').innerHTML=`<span style="color:var(--muted);font-style:italic">${currentAgent} is ready. Ask anything...</span>`;
+  document.getElementById('chat-input').placeholder=`Message ${currentAgent}...`;
+}
+
+async function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const out=document.getElementById('chat-output');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  const a=AGENTS[currentAgent];
+  out.innerHTML=`<span style="color:var(--muted)">You: ${msg}</span><br><br><span style="color:${a.color};font-weight:700">${currentAgent}:</span> <span style="color:var(--muted);font-style:italic">thinking...</span>`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:a.system,
+        messages:[{role:'user',content:msg}]
+      })
+    });
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||'Agent unavailable right now.';
+    out.innerHTML=`<span style="color:rgba(240,239,245,0.4);font-size:13px">You: ${msg}</span><br><br><span style="color:${a.color};font-weight:700">${currentAgent}:</span><br><span style="color:rgba(240,239,245,0.85)">${reply}</span>`;
+  }catch(e){
+    out.innerHTML=`<span style="color:rgba(240,239,245,0.4)">You: ${msg}</span><br><br><span style="color:#e17055">Connection error — please try again.</span>`;
+  }
+}
+</script>
+</body>
+</html>
